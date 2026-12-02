@@ -1,10 +1,10 @@
 /** 상단 고정 네비게이션 — 섹션 인덱스(01~05) 스타일 앵커 링크. Console 디자인 시안의 콘솔 무드 핵심 요소. */
 const NAV_ITEMS = [
-  { index: "01", label: "소개", href: "#about" },
-  { index: "02", label: "핵심역량", href: "#skills" },
-  { index: "03", label: "실무경험", href: "#experience" },
-  { index: "04", label: "프로젝트", href: "#projects" },
-  { index: "05", label: "연락처", href: "#contact" },
+  { index: "01", label: "소개", short: "소개", href: "#about" },
+  { index: "02", label: "핵심역량", short: "역량", href: "#skills" },
+  { index: "03", label: "실무경험", short: "경험", href: "#experience" },
+  { index: "04", label: "프로젝트", short: "작업", href: "#projects" },
+  { index: "05", label: "연락처", short: "연락", href: "#contact" },
 ] as const;
 
 export function Header() {
@@ -25,8 +25,11 @@ export function Header() {
               className="whitespace-nowrap no-underline transition-colors hover:text-accent focus-visible:text-accent"
             >
               <span className="mr-1 text-muted">{item.index}</span>
-              {/* 모바일(< sm)에서는 한 줄 유지를 위해 라벨을 시각적으로 숨기고 번호만 노출.
-                  sr-only 처리로 스크린리더에는 항상 전체 텍스트("01 소개")가 읽힌다. */}
+              {/* 모바일(< sm)에서는 한 줄 유지를 위해 짧은 라벨, sm 이상은 전체 라벨.
+                  스크린리더에는 항상 전체 라벨을 읽히도록 짧은 쪽만 aria-hidden. */}
+              <span aria-hidden className="sm:hidden">
+                {item.short}
+              </span>
               <span className="sr-only sm:not-sr-only">{item.label}</span>
             </a>
           ))}
