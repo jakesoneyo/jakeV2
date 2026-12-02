@@ -225,9 +225,9 @@ export const projects: Project[] = [
         "권한 기준으로 읽기 전용/관리 UI를 나누고, 웹과 같은 API 계약으로 기능 동등성을 유지했다.",
       ],
     },
-    liveUrl: "https://github.com/jakesoneyo/yuhyeonApp/releases",
+    liveUrl: "https://github.com/jakesoneyo/yuhyeon_app/releases",
     primaryLinkLabel: "APK 설치 페이지",
-    repoUrl: "https://github.com/jakesoneyo/yuhyeonApp",
+    repoUrl: "https://github.com/jakesoneyo/yuhyeon_app",
   },
   /* 임시 비공개 — 복구 시 이 블록 주석만 해제
   {
